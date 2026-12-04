@@ -7,10 +7,10 @@ import json
 import subprocess
 from pathlib import Path
 
-from . import osv, report, sbom
+from . import docpack, osv, report, sbom
 from .manifests import scan_repository
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 
 def _git_sha(root: Path) -> str | None:
@@ -29,6 +29,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--name", default=None, help="repository label for the report header")
     ap.add_argument("--fail-on", choices=["none", "medium", "high", "critical"], default="none")
     ap.add_argument("--skip-vulns", action="store_true", help="SBOM only, no network calls")
+    ap.add_argument("--product", default=None,
+                    help="product profile JSON; enables the paid documentation pack")
+    ap.add_argument("--pack-out", default=None, help="where to write the documentation pack")
     args = ap.parse_args(argv)
 
     root = Path(args.path).resolve()
@@ -54,6 +57,17 @@ def main(argv: list[str] | None = None) -> int:
     md = report.render(label, components, findings, manifests, warnings, __version__, stamp, _git_sha(root))
     (out / "report.md").write_text(md, encoding="utf-8")
     print(f"written: {out}/sbom.cyclonedx.json  {out}/findings.json  {out}/report.md")
+
+    if args.product:
+        try:
+            profile = docpack.load_profile(Path(args.product))
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            print(f"product profile rejected: {exc}")
+            return 2
+        pack_dir = Path(args.pack_out or (out / "doc-pack"))
+        docs = docpack.render(profile, findings, len(components), manifests, stamp, __version__)
+        written = docpack.write(pack_dir, docs)
+        print(f"doc-pack: {len(written)} documents in {pack_dir}/")
 
     threshold = {"none": 99, "critical": 4, "high": 3, "medium": 2}[args.fail_on]
     worst = max((f.rank for f in findings), default=0)

@@ -129,6 +129,29 @@ the manufacturer self-assesses. A file that overstates its completeness is a lia
 Pricing and delivery are handled outside GitHub, in writing. Typical turnaround: 3 working days
 from a repository link or an archive.
 
+### The pack is generated, not hand-written
+
+The paid deliverable is produced by this repository, so you can inspect it before buying:
+
+```bash
+python3 -m cra_sbom_audit /path/to/repo --out cra-report --product product.json --pack-out pack
+```
+
+`product.json` is six fields — product name, version, manufacturer, address, security contact,
+update mechanism. The pack then contains:
+
+| File | What it is | Signable as-is |
+|---|---|---|
+| `technical-file.md` | Annex VII structure, pre-filled with the real inventory and findings | no — confirm marked fields |
+| `declaration-of-conformity.md` | Annex V draft with your product facts | no — manufacturer signs |
+| `vulnerability-handling-policy.md` | the 24h / 72h / 14-day reporting process, with role slots | no — assign owners |
+| `scope-and-exclusions.md` | what the file does **not** cover, stated in writing | yes, once reviewed |
+| `open-questions.md` | the six decisions a lockfile scan cannot make | — |
+
+A full worked example, anonymised, is in [`samples/doc-pack/`](samples/doc-pack/). Start with
+`open-questions.md`: if none of the six questions apply to your product, you probably do not need
+to pay for anything, and we will say so.
+
 ## Request a scan
 
 Open an issue using the **Scan request** template. Two fields: where the code is, and whether you

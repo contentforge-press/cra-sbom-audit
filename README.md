@@ -43,6 +43,11 @@ Output lands in `cra-report/`:
 
 Requires Python 3.10+. Nothing to install.
 
+**See a real report before running anything:** [`samples/sample-report.md`](samples/sample-report.md)
+— a real scan of a real EU product, name removed, numbers unchanged. 1,100 components, 3 CRITICAL,
+12 HIGH, and the sentence that matters: three of those four CRITICALs are in test tooling, not in
+shipped code. A machine cannot make that call, and that is precisely where the paid review starts.
+
 ---
 
 ## In CI
@@ -99,6 +104,39 @@ Docker base images, vendored code and OS packages are out of scope in v1.
 
 The generated report repeats these four limitations at the bottom, so a forwarded report cannot
 be mistaken for a certificate.
+
+---
+
+## What the paid review adds
+
+The scan is free and always will be. It answers *what is in your product*. It cannot answer
+*does this matter for your product*, and that is the question a technical file actually has to
+answer.
+
+| Free scan | Paid review |
+|---|---|
+| Every matched advisory | Separates shipped-code findings from dev/test-only findings |
+| Severity from the advisory database | Reachability judgement — is the vulnerable path actually called |
+| Suggests a fixed version | Ordered upgrade plan that does not break your build |
+|"No fix published" | Whether a compensating control is defensible in your technical file |
+| CycloneDX JSON | Technical documentation pack mapped to Annex VII |
+| — | EU Declaration of Conformity template filled with your product facts |
+| — | A written statement of what remains out of scope |
+
+Written statement of scope is the one people skip, and it is the one that protects them. Under CRA
+the manufacturer self-assesses. A file that overstates its completeness is a liability.
+
+Pricing and delivery are handled outside GitHub, in writing. Typical turnaround: 3 working days
+from a repository link or an archive.
+
+## Request a scan
+
+Open an issue using the **Scan request** template. Two fields: where the code is, and whether you
+ship it as a product or a service. You get the free report back in the thread; nothing else is
+collected and no account is created.
+
+If you would rather not post publicly, say so in the issue and leave out the repository name —
+we will find another channel and reply there.
 
 ---
 

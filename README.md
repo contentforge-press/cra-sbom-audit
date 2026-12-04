@@ -5,6 +5,8 @@ emits a CycloneDX SBOM, and cross-checks every pinned component against OSV advi
 
 No account. No API key. No telemetry. Standard library only.
 
+中文说明（面向在欧盟销售的中国公司）：[`README.zh.md`](README.zh.md)
+
 **What it is not:** a conformity assessment, a legal opinion, or a substitute for a
 notified body. See [Limitations](#limitations).
 

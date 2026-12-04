@@ -5,8 +5,6 @@ emits a CycloneDX SBOM, and cross-checks every pinned component against OSV advi
 
 No account. No API key. No telemetry. Standard library only.
 
-中文说明（面向在欧盟销售的中国公司）：[`README.zh.md`](README.zh.md)
-
 **What it is not:** a conformity assessment, a legal opinion, or a substitute for a
 notified body. See [Limitations](#limitations).
 
@@ -128,8 +126,17 @@ answer.
 Written statement of scope is the one people skip, and it is the one that protects them. Under CRA
 the manufacturer self-assesses. A file that overstates its completeness is a liability.
 
-Pricing and delivery are handled outside GitHub, in writing. Typical turnaround: 3 working days
-from a repository link or an archive.
+## Price
+
+| Tier | Price | What you get |
+|---|---|---|
+| Scan | 0 | SBOM, findings, report |
+| Self-check | €390 | scan + six-document pack + one round of written answers |
+| Readiness | €1,200 | plus human review of the top 10, upgrade order, scope statement, filled DoC |
+| White-label | €2,400/yr | rebrandable, ten client slots — for consultancies |
+
+Full reasoning, and what is never included: [`docs/offer.md`](docs/offer.md).
+Running a consultancy or acting as a CE agent? [`docs/white-label.md`](docs/white-label.md).
 
 ### The pack is generated, not hand-written
 

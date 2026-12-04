@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cra-sbom-audit"
+version = "1.0.0"
+description = "CRA readiness scan: CycloneDX SBOM plus OSV vulnerability cross-check, mapped to EU Cyber Resilience Act articles."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+cra-sbom-audit = "cra_sbom_audit.cli:main"

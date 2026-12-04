@@ -1,0 +1,41 @@
+name: "CRA SBOM Audit"
+description: "Generate a CycloneDX SBOM and cross-check it against OSV advisories, mapped to EU Cyber Resilience Act articles."
+author: "contentforge-press"
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  path:
+    description: "Directory to scan"
+    required: false
+    default: "."
+  out:
+    description: "Output directory"
+    required: false
+    default: "cra-report"
+  fail-on:
+    description: "Fail the job at or above this severity: none | medium | high | critical"
+    required: false
+    default: "none"
+outputs:
+  sbom:
+    description: "Path to the generated CycloneDX SBOM"
+    value: ${{ steps.scan.outputs.sbom }}
+  report:
+    description: "Path to the human-readable Markdown report"
+    value: ${{ steps.scan.outputs.report }}
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      run: |
+        python3 -m pip install --quiet --upgrade pip
+        python3 -m pip install --quiet -r "${{ github.action_path }}/requirements.txt"
+    - id: scan
+      shell: bash
+      run: |
+        cd "$GITHUB_WORKSPACE"
+        PYTHONPATH="${{ github.action_path }}:$PYTHONPATH" \
+          python3 -m cra_sbom_audit "${{ inputs.path }}" --out "${{ inputs.out }}" --fail-on "${{ inputs.fail-on }}"
+        echo "sbom=${{ inputs.out }}/sbom.cyclonedx.json" >> "$GITHUB_OUTPUT"
+        echo "report=${{ inputs.out }}/report.md" >> "$GITHUB_OUTPUT"

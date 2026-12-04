@@ -1,0 +1,34 @@
+name: Scan request
+description: Ask for a free CRA readiness scan of your repository
+title: "[scan] "
+labels: ["scan-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Free, no account, no follow-up marketing. You get a CycloneDX SBOM, a findings list,
+        and a report mapped to CRA articles, posted back in this thread.
+  - type: input
+    id: repo
+    attributes:
+      label: Repository or archive
+      description: A public repository URL, or say "private" and leave it blank.
+      placeholder: https://github.com/your-org/your-product
+    validations:
+      required: true
+  - type: dropdown
+    id: shipped
+    attributes:
+      label: Do you ship this as a product?
+      description: Determines whether dev-only findings are separated out.
+      options:
+        - "Yes — commercial product placed on the EU market"
+        - "Yes — but not on the EU market yet"
+        - "No — internal tool or open-source project"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything we should know
+      description: Language, lockfile location, known blind spots. Optional.
